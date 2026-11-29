@@ -39,5 +39,17 @@
     raf = requestAnimationFrame(frame);
   }
   function go() { load(['vendor/three.min.js', 'robo-cinematica.js', 'robo-modelo.js'], start); }
-  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  function iniciar() { if (document.readyState === 'complete') go(); else window.addEventListener('load', go); }
+  /* vídeo da demonstração: leve e funciona em qualquer aparelho. Se ele não carregar, entra a demonstração 3D ao vivo. */
+  var vid = document.getElementById('demoVid');
+  if (vid) {
+    cv.hidden = true;
+    var falhou = false;
+    function usar3d() { if (falhou) return; falhou = true; vid.hidden = true; cv.hidden = false; iniciar(); }
+    vid.addEventListener('error', usar3d);
+    if (reduce) { vid.removeAttribute('autoplay'); vid.pause(); }
+    var p = vid.play && !reduce ? vid.play() : null; if (p && p.catch) p.catch(function () {});
+    return;
+  }
+  iniciar();
 })();
