@@ -81,7 +81,7 @@
 <body>
 <div class="topo"><a class="marca" href="bancadas.html"><b>Nexo <i>Lab</i></b><small>Treinamento industrial online</small></a><nav class="menu" aria-label="Escolher bancada"><a href="bancadas.html">Início</a><a href="treinamento.html" aria-current="page">Robô</a><a href="clp.html">CLP</a><a href="motor.html">Motor</a></nav><div class="user"><span id="usr"></span><button class="btn sm" id="bAjuda" type="button">Como usar</button><button class="btn sm" type="button" data-share aria-label="Compartilhar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span class="lbl">Compartilhar</span></button><button class="btn sm" id="sair" type="button">Sair</button></div></div>
 <main class="lab-main">
-<div class="boas"><h1 id="saud">Seja bem-vindo ao NEXO LAB.</h1><p id="coach"></p></div>
+<div class="boas"><h1 id="saud">Robô industrial</h1><p id="coach"></p></div>
 <p class="aviso" role="note"><b>Simulador educacional.</b> Estes comandos não controlam nenhum equipamento físico. O robô é didático, inspirado na robótica industrial, e não reproduz um modelo específico.</p>
 <div class="robo-grid">
   <section class="view" aria-label="Robô industrial em 3D">
@@ -309,7 +309,7 @@ $('bCert').onclick=showCert;$('certFechar').onclick=()=>$('cert').classList.remo
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('cert').classList.remove('on');$('ajuda').classList.remove('on')}});
 $('bAjuda').onclick=()=>{$('ajudaT').innerHTML=INSTRUCOES(NOME);$('ajuda').classList.add('on');$('ajudaOk').focus()};$('ajudaOk').onclick=()=>$('ajuda').classList.remove('on');
 $('tMis').onclick=()=>setFree(false);$('tLiv').onclick=()=>setFree(true);
-$('saud').textContent=NOME+', seja bem-vindo ao NEXO LAB.';$('usr').textContent=COMPLETO;
+$('usr').textContent=COMPLETO;
 $('sair').onclick=()=>{sessionStorage.removeItem('treino');sessionStorage.removeItem('treino_ok');location.href='index.html'};
 try{initView()}catch(e){loadFail(e);V=null}
 buildRows();renderPts();pickMission(0);updateModel();coach(NOME+', siga as missões abaixo ou use o modo livre. Comece pela Missão 01.');
