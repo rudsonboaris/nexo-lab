@@ -12,11 +12,7 @@
 .lab-main{width:100%;max-width:1000px;margin:0 auto;padding:16px 14px 24px}
 .lab-main h1{font-size:clamp(22px,4vw,32px);margin:0 0 4px}
 .sub{color:var(--c-mut);margin:0 0 8px}
-.chl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--c-surf);border:1px solid var(--c-metal);border-radius:12px;padding:10px 14px;margin-bottom:6px;font-size:14px}
-.chl-info{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:1;min-width:220px}
-.chl-act{display:flex;flex-wrap:wrap;gap:6px}
 .badge.ok{background:#0b3d2a;border-color:#2ea372;color:#7ef2be}
-#hint{display:none;background:#1c242d;border:1px dashed var(--c-metal2);border-radius:12px;padding:10px 14px;margin:0 0 8px;font-size:14px;color:var(--c-mut)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .ctl label{color:var(--c-mut);font-size:14px}
 .seg{display:flex;gap:6px}.seg .btn[aria-pressed="true"]{background:var(--c-acc);border-color:var(--c-acc);color:#00131a}
@@ -32,6 +28,15 @@
 details{background:var(--c-surf);border:1px solid var(--c-metal);border-radius:12px;padding:10px 14px;color:var(--c-mut);font-size:14px;margin-top:12px}
 summary{cursor:pointer;color:var(--c-text);font-weight:700}details p{margin:8px 0 0}details b{color:var(--c-text)}
 .mta-placa{margin:8px 0 0;padding-left:18px}
+.miss{margin-top:16px;background:var(--c-surf);border:1px solid var(--c-metal);border-radius:16px;padding:14px}
+.miss h2{font-size:20px;margin:0 0 8px}
+.miss-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.miss-h h2{margin:0}
+#cChips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#cChips button{min-width:44px;min-height:40px;padding:4px 10px}
+#cChips button[aria-current="true"]{border-color:var(--c-acc);color:var(--c-acc)}#cChips button.ok{background:#0b3d2a;border-color:#2ea372;color:#7ef2be}
+#cBox{margin:0 0 8px}#cBox .badge{margin-right:8px}
+#hint{display:none;background:#1c242d;border:1px dashed var(--c-metal2);border-radius:10px;padding:8px 12px;color:var(--c-mut);font-size:14px;margin:0 0 8px}
+.mact{display:flex;gap:8px;flex-wrap:wrap}.mact .btn{min-height:40px;padding:6px 14px;font-size:14px}
 </style>
 <script src="js/config.js"></script>
 <script src="js/sessao.js" defer></script>
@@ -43,12 +48,6 @@ summary{cursor:pointer;color:var(--c-text);font-weight:700}details p{margin:8px 
 <h1>Motor trifásico de 12 terminais</h1>
 <p class="sub">Identifique os terminais, feche as bobinas conforme a tensão da rede e ligue o motor. Tudo simulado, sem tensão real.</p>
 <p id="coach" class="coach" role="status" aria-live="polite"></p>
-<div class="chl">
-  <div class="chl-info"><span class="badge" id="cBadge">Desafio 1/5</span><span id="cText"></span></div>
-  <div class="chl-act"><button class="btn sm" id="cHint" type="button">Dica</button><button class="btn sm" id="cNext" type="button">Próximo desafio</button><button class="btn sm" id="cFree" type="button">Modo livre</button><button class="btn sm" id="cCert" type="button" style="display:none">Ver meu certificado</button></div>
-</div>
-<small class="nota">Ao concluir os 5 desafios, você recebe um certificado de conclusão.</small>
-<p id="hint"></p>
 <div class="ctl">
   <label>Tensão da rede:</label><span class="seg" id="vsel" role="group" aria-label="Tensão da rede"></span>
   <button class="btn btn-primary sm" id="bOn" type="button">LIGAR</button><button class="btn sm" id="bOff" type="button">DESLIGAR</button>
@@ -59,6 +58,14 @@ summary{cursor:pointer;color:var(--c-text);font-weight:700}details p{margin:8px 
   <section class="box"><h2>Ligações atuais</h2><div id="nets"></div><p style="margin:8px 0 0;font-size:13px;color:var(--c-mut)">Cada grupo mostra os pontos que estão ligados entre si.</p></section>
   <section class="box" id="res"><h2>Resultado</h2><p style="color:var(--c-mut)">Faça as ligações e toque em LIGAR. O simulador verifica tudo.</p></section>
 </div>
+<section class="miss" aria-label="Desafios">
+  <div class="miss-h"><div><h2>Desafios</h2><small class="nota">Ao concluir os 5 desafios, você recebe um certificado de conclusão.</small></div>
+    <div class="seg" role="group" aria-label="Modo de treinamento"><button class="btn" id="cDes" aria-pressed="true" type="button">Desafios</button><button class="btn" id="cFree" aria-pressed="false" type="button">Modo livre</button></div></div>
+  <div id="cChips"></div>
+  <p id="cBox"><span class="badge" id="cBadge">Desafio 1/5</span><span id="cText"></span></p>
+  <p id="hint"></p>
+  <div class="mact"><button class="btn" id="cHint" type="button">Dica</button><button class="btn btn-primary" id="cNext" type="button">Próximo desafio</button><button class="btn" id="cCert" type="button" style="display:none">Ver meu certificado</button></div>
+</section>
 <details><summary>Entenda o motor de 12 terminais</summary>
 <p><b>Bobinas:</b> o motor tem 6 bobinas de 220 V. Cada fase usa duas: U (1–4 e 7–10), V (2–5 e 8–11) e W (3–6 e 9–12).</p>
 <p><b>Paralelo ou série:</b> em paralelo, as duas bobinas da fase dividem a corrente, e em série dividem a tensão. Estrela ou triângulo muda a tensão que cada bobina recebe.</p>
@@ -166,10 +173,11 @@ function challenge(){
   if(!free&&!done[ch]&&ok[ch]&&(ch!==3||true))done[ch]=1;
   $('cBadge').textContent=free?'Modo livre':'Desafio '+(ch+1)+'/5'+(done[ch]?' ✓':'');$('cBadge').className='badge'+(free||done[ch]?' ok':'');
   $('cText').textContent=free?'Monte do seu jeito: escolha a tensão, ligue os fios e leia o diagnóstico.':CH[ch].t+' '+CH[ch].d;
-  $('cNext').style.display=free?'none':'';$('cHint').style.display=free?'none':'';$('cFree').textContent=free?'Voltar aos desafios':'Modo livre';$('hint').textContent=CH[ch].h;
+  $('cNext').style.display=free?'none':'';$('cHint').style.display=free?'none':'';$('cFree').setAttribute('aria-pressed',String(free));$('cDes').setAttribute('aria-pressed',String(!free));chips();$('hint').textContent=CH[ch].h;
   if(!free&&done[ch]&&!ann[ch]){ann[ch]=1;coach(ch===4?F('Muito bem, {n}! Desafio 5 concluído: o motor queimou por sobretensão. Na prática isso custa caro, então confira sempre a placa e a tensão antes de energizar. Toque em Trocar motor.'):F('Muito bem, {n}! Desafio '+(ch+1)+' concluído.'))}
   const todos=done.every(Boolean);$('cCert').style.display=todos?'':'none';if(todos&&!certShown&&!free){certShown=true;setTimeout(showCert,ch===4?3000:0)}
 }
+let chSig='';function chips(){const b=$('cChips'),sg=free+'|'+ch+'|'+done.join('');if(sg===chSig)return;chSig=sg;b.innerHTML='';b.style.display=free?'none':'';CH.forEach((x,i)=>{const e=document.createElement('button');e.type='button';e.className='btn'+(done[i]?' ok':'');e.textContent=i+1;e.setAttribute('aria-label','Desafio '+(i+1));if(i===ch)e.setAttribute('aria-current','true');e.onclick=()=>pickChallenge(i);b.appendChild(e)})}
 function coach(t){$('coach').textContent=t}
 function showCert(){MTA.certificado({titulo:'Motor Trifásico de 12 Terminais',texto:'concluiu os 5 desafios do simulador de motor trifásico: ligações em 220, 380 e 440 V, inversão do sentido de giro e diagnóstico de sobretensão.'})}
 function placa(){const v=VT;MTA.ajuda('Placa de ligações: '+v+' V','<p>Ligação <b>'+ML.CONF[v].nome+'</b>. Cada bobina recebe 220 V.</p><ul class="mta-placa">'+ML.placa(v).map(x=>'<li>'+x+'</li>').join('')+'</ul><p style="color:var(--c-mut);font-size:13px">Confira sempre a placa do seu motor: a numeração segue o padrão de 12 terminais, mas a caixa varia entre fabricantes.</p>')}
@@ -181,7 +189,7 @@ fio=new Fiacao(svg,{layer:$('gF'),onChange:redesAtuais,max:40});
 ML.TENSOES.forEach(v=>{const b=document.createElement('button');b.type='button';b.className='btn sm';b.dataset.v=v;b.textContent=v+' V';b.setAttribute('aria-pressed',String(v===VT));b.onclick=()=>setV(v);$('vsel').appendChild(b)});
 $('bOn').onclick=ligar;$('bOff').onclick=desligar;$('bClr').onclick=()=>fio.clear();$('bPlaca').onclick=placa;$('bNovo').onclick=trocarMotor;
 $('cHint').onclick=()=>{const h=$('hint');h.style.display=h.style.display==='block'?'none':'block'};$('cNext').onclick=()=>pickChallenge((ch+1)%5);
-$('cFree').onclick=()=>{free=!free;$('hint').style.display='none';challenge();coach(free?F('{n}, modo livre ativado. Monte do seu jeito.'):F('{n}, de volta aos desafios.'))};$('cCert').onclick=showCert;
+const modo=v=>{if(free===v)return;free=v;$('hint').style.display='none';challenge();coach(free?F('{n}, modo livre ativado. Monte do seu jeito.'):F('{n}, de volta aos desafios.'))};$('cFree').onclick=()=>modo(true);$('cDes').onclick=()=>modo(false);$('cCert').onclick=showCert;
 let larg=innerWidth<760;addEventListener('resize',()=>{const p=innerWidth<760;if(p!==larg){larg=p;desenhar();redesAtuais()}});
 desenhar();redesAtuais();atualizarBotoes();coach(F('{n}, siga os desafios abaixo ou use o modo livre. Comece pelo de 220 V.'));challenge();
 last=performance.now();function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;step(dt);raf=requestAnimationFrame(frame)}raf=requestAnimationFrame(frame);

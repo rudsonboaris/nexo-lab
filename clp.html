@@ -12,11 +12,7 @@
 .lab-main{width:100%;max-width:1000px;margin:0 auto;padding:16px 14px 24px}
 .lab-main h1{font-size:clamp(22px,4vw,32px);margin:0 0 4px}
 .sub{color:var(--c-mut);margin:0 0 8px}
-.chl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--c-surf);border:1px solid var(--c-metal);border-radius:12px;padding:10px 14px;margin-bottom:6px;font-size:14px}
-.chl-info{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:1;min-width:220px}
-.chl-act{display:flex;flex-wrap:wrap;gap:6px}
 .badge.ok{background:#0b3d2a;border-color:#2ea372;color:#7ef2be}
-#hint{display:none;background:#1c242d;border:1px dashed var(--c-metal2);border-radius:12px;padding:10px 14px;margin:0 0 8px;font-size:14px;color:var(--c-mut)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .ctl .btn.on{background:#0f5a3f;border-color:#2ee59d;color:#b6ffe0}
 #stage{display:block;width:100%;height:auto;border:1px solid var(--c-metal);border-radius:16px;background:#0b0f14}
@@ -27,6 +23,15 @@
 #dl li.ok{border-color:#2ea372;color:#bff5dd}#dl li.aviso{border-color:#b8891a;color:#ffe29a}#dl li.erro{border-color:#c0504d;color:#ffc2c0}#dl li.perigo{border-color:#ff4d4d;background:#3a1212;color:#ffd6d6;font-weight:700}#dl li.dica{color:var(--c-mut)}
 details{background:var(--c-surf);border:1px solid var(--c-metal);border-radius:12px;padding:10px 14px;color:var(--c-mut);font-size:14px;margin-top:12px}
 summary{cursor:pointer;color:var(--c-text);font-weight:700}details p{margin:8px 0 0}details b{color:var(--c-text)}
+.miss{margin-top:16px;background:var(--c-surf);border:1px solid var(--c-metal);border-radius:16px;padding:14px}
+.miss h2{font-size:20px;margin:0 0 8px}
+.miss-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.miss-h h2{margin:0}
+#cChips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#cChips button{min-width:44px;min-height:40px;padding:4px 10px}
+#cChips button[aria-current="true"]{border-color:var(--c-acc);color:var(--c-acc)}#cChips button.ok{background:#0b3d2a;border-color:#2ea372;color:#7ef2be}
+#cBox{margin:0 0 8px}#cBox .badge{margin-right:8px}
+#hint{display:none;background:#1c242d;border:1px dashed var(--c-metal2);border-radius:10px;padding:8px 12px;color:var(--c-mut);font-size:14px;margin:0 0 8px}
+.mact{display:flex;gap:8px;flex-wrap:wrap}.mact .btn{min-height:40px;padding:6px 14px;font-size:14px}
 </style>
 <script src="js/config.js"></script>
 <script src="js/sessao.js" defer></script>
@@ -38,18 +43,20 @@ summary{cursor:pointer;color:var(--c-text);font-weight:700}details p{margin:8px 
 <h1>Bancada virtual de CLP</h1>
 <p class="sub">Aprenda a ligar um CLP: alimentação, entradas, saídas, botões e sinaleiros. Tudo simulado, sem nenhuma tensão real.</p>
 <p id="coach" class="coach" role="status" aria-live="polite"></p>
-<div class="chl">
-  <div class="chl-info"><span class="badge" id="cBadge">Desafio 1/4</span><span id="cText"></span></div>
-  <div class="chl-act"><button class="btn sm" id="cHint" type="button">Dica</button><button class="btn sm" id="cNext" type="button">Próximo desafio</button><button class="btn sm" id="cFree" type="button">Modo livre</button><button class="btn sm" id="cCert" type="button" style="display:none">Ver meu certificado</button></div>
-</div>
-<small class="nota">Ao concluir os 4 desafios, você recebe um certificado de conclusão.</small>
-<p id="hint"></p>
 <div class="ctl">
   <button class="btn sm" id="bRst" type="button">Reiniciar bancada</button><button class="btn sm" id="bClr" type="button">Limpar fios</button>
   <span style="color:var(--c-mut);font-size:13px">Arraste de um terminal a outro (ou toque em um e depois no outro). Toque num fio para apagá-lo.</span>
 </div>
 <svg id="stage" role="application" aria-label="Bancada com rede 220 V, fonte 24 Vcc, CLP, botões e sinaleiros. Arraste de um terminal a outro para criar fios."><g id="gS"></g><g id="gF"></g><g id="gW"></g><g id="gL" pointer-events="none"></g></svg>
 <section class="diag"><h2>Diagnóstico das ligações</h2><ul id="dl"></ul></section>
+<section class="miss" aria-label="Desafios">
+  <div class="miss-h"><div><h2>Desafios</h2><small class="nota">Ao concluir os 4 desafios, você recebe um certificado de conclusão.</small></div>
+    <div class="seg" role="group" aria-label="Modo de treinamento"><button class="btn" id="cDes" aria-pressed="true" type="button">Desafios</button><button class="btn" id="cFree" aria-pressed="false" type="button">Modo livre</button></div></div>
+  <div id="cChips"></div>
+  <p id="cBox"><span class="badge" id="cBadge">Desafio 1/4</span><span id="cText"></span></p>
+  <p id="hint"></p>
+  <div class="mact"><button class="btn" id="cHint" type="button">Dica</button><button class="btn btn-primary" id="cNext" type="button">Próximo desafio</button><button class="btn" id="cCert" type="button" style="display:none">Ver meu certificado</button></div>
+</section>
 <details><summary>Entenda a bancada</summary>
 <p><b>Rede 220 V:</b> fase (RL) e neutro (RN), liberados pelo disjuntor geral. Alimentam o CLP e a fonte.</p>
 <p><b>Fonte 24 Vcc:</b> transforma 220 V em 24 Vcc (+24 V e 0 V) para as entradas e para o sinaleiro de 24 V.</p>
@@ -162,11 +169,12 @@ function challenge(){
   if(!free&&!done[ch]){const ok=[res.clp.run&&res.fonte.ligada,trk.i0,trk.l1,trk.nfo][ch];if(ok)done[ch]=1}
   $('cBadge').textContent=free?'Modo livre':'Desafio '+(ch+1)+'/4'+(done[ch]?' ✓':'');$('cBadge').className='badge'+(free||done[ch]?' ok':'');
   $('cText').textContent=free?'Monte do seu jeito: ligue o que quiser e leia o diagnóstico.':c.t+' '+c.d;
-  $('cNext').style.display=free?'none':'';$('cHint').style.display=free?'none':'';$('cFree').textContent=free?'Voltar aos desafios':'Modo livre';
+  $('cNext').style.display=free?'none':'';$('cHint').style.display=free?'none':'';$('cFree').setAttribute('aria-pressed',String(free));$('cDes').setAttribute('aria-pressed',String(!free));chips();
   $('hint').textContent=c.h;
   if(!free&&done[ch]&&!ann[ch]){ann[ch]=1;coach(F('Muito bem, {n}! Desafio '+(ch+1)+' concluído.'))}
   const todos=done.every(Boolean);$('cCert').style.display=todos?'':'none';if(todos&&!certShown&&!free){certShown=true;showCert()}
 }
+let chSig='';function chips(){const b=$('cChips'),sg=free+'|'+ch+'|'+done.join('');if(sg===chSig)return;chSig=sg;b.innerHTML='';b.style.display=free?'none':'';CH.forEach((x,i)=>{const e=document.createElement('button');e.type='button';e.className='btn'+(done[i]?' ok':'');e.textContent=i+1;e.setAttribute('aria-label','Desafio '+(i+1));if(i===ch)e.setAttribute('aria-current','true');e.onclick=()=>pickChallenge(i);b.appendChild(e)})}
 function coach(t){$('coach').textContent=t}
 function showCert(){MTA.certificado({titulo:'Bancada Virtual de CLP',texto:'concluiu os 4 desafios da bancada de CLP: alimentação, entrada de 24 Vcc, saída com sinaleiro e botão NF com carga de 220 V.'})}
 function reiniciar(){st=CL.novoEstado();lat={b1:false,b2:false};prev={};trk={};recalc();coach(F('{n}, bancada reiniciada. Os fios continuam no lugar: confira o disjuntor.'))}
@@ -175,7 +183,7 @@ function pickChallenge(i){ch=i;trk={};$('hint').style.display='none';recalc();co
 fio=new Fiacao(svg,{layer:$('gF'),onChange:()=>{if(res)recalc()},max:30});
 $('bRst').onclick=reiniciar;$('bClr').onclick=()=>fio.clear();
 $('cHint').onclick=()=>{const h=$('hint');h.style.display=h.style.display==='block'?'none':'block'};
-$('cNext').onclick=()=>pickChallenge((ch+1)%4);$('cFree').onclick=()=>{free=!free;$('hint').style.display='none';recalc();coach(free?F('{n}, modo livre ativado. Monte do seu jeito.'):F('{n}, de volta aos desafios.'))};
+$('cNext').onclick=()=>pickChallenge((ch+1)%4);const modo=v=>{if(free===v)return;free=v;$('hint').style.display='none';recalc();coach(free?F('{n}, modo livre ativado. Monte do seu jeito.'):F('{n}, de volta aos desafios.'))};$('cFree').onclick=()=>modo(true);$('cDes').onclick=()=>modo(false);
 $('cCert').onclick=showCert;
 let ultimaLarg=innerWidth<760;addEventListener('resize',()=>{const p=innerWidth<760;if(p!==ultimaLarg){ultimaLarg=p;desenhar();recalc()}});
 desenhar();res=CL.avaliar(fio.wires,st);recalc();coach(F('{n}, siga os desafios abaixo ou use o modo livre. Comece energizando a bancada.'));
