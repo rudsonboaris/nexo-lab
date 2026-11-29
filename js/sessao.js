@@ -5,7 +5,7 @@
   var S; try { S = JSON.parse(sessionStorage.getItem('treino') || 'null'); } catch (e) { S = null; }
   if (!S || !S.id) return;
   var url = (window.CONFIG || {}).urlPlanilha; if (!url) return;
-  var PAG = { bancadas: 'Início', treinamento: 'Robô', clp: 'CLP', motor: 'Motor' };
+  var PAG = { bancadas: 'Início', treinamento: 'Robô', clp: 'CLP', motor: 'Motor', multimetro: 'Multímetro' };
   var pg = (location.pathname.match(/([^\/]+)\.html$/) || [, ''])[1], bancada = PAG[pg] || '';
   var ativo = +(sessionStorage.getItem('treino_seg') || 0), enviado = -1, ultimo = Date.now(), fim = false;
   function marca() { ultimo = Date.now(); }

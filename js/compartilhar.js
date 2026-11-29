@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var RAIZ = new URL('./', document.currentScript.src).href.replace(/js\/$/, '');
-  var TEXTO = 'NEXO LAB, treinamento industrial online gratuito: robô industrial, CLP e motor trifásico, direto no navegador. Teste você também:';
+  var TEXTO = 'NEXO LAB, treinamento industrial online gratuito: robô industrial, CLP, motor trifásico e multímetro, direto no navegador. Teste você também:';
   window.MTShare = function (texto) {
     var t = texto || TEXTO;
     if (navigator.share) { navigator.share({ title: 'NEXO LAB', text: t, url: RAIZ }).catch(function () {}); return; }
