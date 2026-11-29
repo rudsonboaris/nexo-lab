@@ -60,22 +60,28 @@
   function pronto(ph) { inp.disabled = false; env.disabled = false; inp.placeholder = ph; inp.value = ''; inp.focus(); }
   var passo = 0, nome = '', sobrenome = '';
   ia('Olá! Seja bem-vindo ao <b>laboratório de treinamento online</b>.')
-    .then(function () { return ia('Como posso chamar você?'); })
-    .then(function () { pronto('Seu nome'); });
+    .then(function () { return ia('Como posso chamar você? Pode digitar nome e sobrenome.'); })
+    .then(function () { pronto('Nome e sobrenome'); });
+  function concluir() {
+    sessionStorage.setItem('treino', JSON.stringify({ nome: nome, sobrenome: sobrenome, entrada: new Date().toISOString() }));
+    enviar({ nome: nome, sobrenome: sobrenome, dataHora: agoraSP() });
+    ia('Pronto, ' + esc(nome) + '. Sua participação foi registrada.').then(function () { return ia(window.INSTRUCOES(nome)); })
+      .then(function () { f.style.display = 'none'; ok.style.display = 'block'; ok.focus(); });
+  }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var v = bonito(inp.value);
     if (passo === 0) {
-      if (!OK.test(v)) { bolha('ia', 'Não consegui entender. Pode digitar só o seu nome, usando letras?'); inp.focus(); return; }
-      nome = v; passo = 1; inp.disabled = env.disabled = true; bolha('eu', esc(nome));
+      if (!OK.test(v)) { bolha('ia', 'Não consegui entender. Pode digitar o seu nome e sobrenome, usando letras?'); inp.focus(); return; }
+      var partes = v.split(' ');
+      nome = partes[0]; bolha('eu', esc(v)); inp.disabled = env.disabled = true;
+      if (partes.length > 1) { sobrenome = partes.slice(1).join(' '); passo = 2; concluir(); return; }
+      passo = 1;
       ia('Prazer, <b>' + esc(nome) + '</b>!').then(function () { return ia('Para registrar sua participação neste treinamento, qual é o seu sobrenome?'); }).then(function () { pronto('Seu sobrenome'); });
     } else if (passo === 1) {
       if (!OK.test(v)) { bolha('ia', 'Não consegui entender. Pode digitar o seu sobrenome, usando letras?'); inp.focus(); return; }
       sobrenome = v; passo = 2; inp.disabled = env.disabled = true; bolha('eu', esc(sobrenome));
-      sessionStorage.setItem('treino', JSON.stringify({ nome: nome, sobrenome: sobrenome, entrada: new Date().toISOString() }));
-      enviar({ nome: nome, sobrenome: sobrenome, dataHora: agoraSP() });
-      ia('Pronto, ' + esc(nome) + '. Sua participação foi registrada.').then(function () { return ia(window.INSTRUCOES(nome)); })
-        .then(function () { f.style.display = 'none'; ok.style.display = 'block'; ok.focus(); });
+      concluir();
     }
   });
   ok.addEventListener('click', function () { ir('bancadas.html'); });

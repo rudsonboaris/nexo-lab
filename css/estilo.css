@@ -97,16 +97,33 @@ h1,h2,h3{line-height:1.15;margin:0 0 .5em;letter-spacing:.02em}
 .mta-act{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}.mta-act[hidden]{display:none}
 @media print{body>*:not(#mta-cert){display:none!important}#mta-cert{position:static;display:block!important;background:#fff;padding:0}.mta-card{background:#fff;color:#111;box-shadow:none;border-color:#0a7a55}.mta-nome,.mta-k{color:#0a7a55}.mta-act{display:none}}
 /* central de bancadas */
-.hub{max-width:1100px;margin:0 auto;padding:26px 14px}
-.hub h1{font-size:clamp(26px,4.6vw,40px);margin:0 0 6px}
-.hub .lead{margin-bottom:22px}
-.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.bc{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:18px;background:var(--c-surf);border:1px solid var(--c-metal);text-decoration:none;color:var(--c-text);transition:border-color .15s,transform .15s}
+.hub{max-width:1100px;margin:0 auto;padding:24px 14px;width:100%}
+.hub h1{font-size:clamp(24px,4.4vw,38px);margin:0 0 6px}
+.hub .lead{margin-bottom:18px;font-size:16px}
+.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bc{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:18px;background:linear-gradient(160deg,var(--c-elev),var(--c-surf));border:1px solid var(--c-metal);text-decoration:none;color:var(--c-text);transition:border-color .15s,transform .15s}
 .bc:hover{border-color:var(--c-acc);transform:translateY(-2px)}
-.bc .ic{font-size:34px;line-height:1}.bc h2{font-size:22px;margin:4px 0 0}.bc p{margin:0;color:var(--c-mut);font-size:15px}
-.bc .go{margin-top:auto;padding-top:10px;color:var(--c-acc);font-weight:700}
-.bc.ok{border-color:#2ea372}.bc .done{display:none;color:#7ef2be;font-size:13px;font-weight:700}.bc.ok .done{display:block}
-@media(max-width:820px){.hub-grid{grid-template-columns:1fr}}
-.topo{width:100%}.hub{width:100%}
+.bc .ic{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#0b0f14;border:1px solid var(--c-metal2);color:var(--c-or)}
+.bc .ic svg{width:36px;height:36px}
+.bc h2{font-size:21px;margin:0 0 2px}.bc p{margin:0;color:var(--c-mut);font-size:15px}
+.bc .go{margin-top:auto;color:var(--c-acc);font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}.bc .go i{font-style:normal;font-size:20px;line-height:1}
+.bc.ok{border-color:#2ea372}.bc .done{display:none;color:#7ef2be;font-size:13px;font-weight:700;margin-top:4px}.bc.ok .done{display:block}
+@media(max-width:820px){.hub-grid{grid-template-columns:1fr;gap:10px}
+ .bc{flex-direction:row;align-items:center;gap:14px;padding:14px 16px}.bc .tx{flex:1;min-width:0}.bc .ic{flex:none;width:52px;height:52px}
+ .bc h2{font-size:19px}.bc p{font-size:14px}.bc .go{margin:0;flex-direction:column;align-items:flex-end;gap:0;font-size:12px;white-space:nowrap}.bc .go i{font-size:24px}
+ .hub .lead{font-size:15px}}
+.topo{width:100%}
 .topo .btn{white-space:nowrap}
 @media(max-width:600px){.topo .user span{display:none}.marca b{font-size:15px}}
+
+/* robô em destaque */
+.bc.destaque{grid-column:1/-1;flex-direction:row;align-items:center;gap:22px;padding:26px 28px;border-color:var(--c-or);background:radial-gradient(ellipse at 0% 0%,#3a1d08,var(--c-surf) 70%);box-shadow:0 0 0 1px #ff6a0033,0 18px 50px #000a}
+.bc.destaque:hover{border-color:#ff8a3d}
+.bc.destaque .ic{flex:none;width:92px;height:92px;border-radius:20px;border-color:var(--c-or);background:#140b04}.bc.destaque .ic svg{width:60px;height:60px}
+.bc.destaque .tx{flex:1;min-width:0}.bc.destaque h2{font-size:clamp(26px,3.6vw,34px)}.bc.destaque p{font-size:16px;max-width:38em}
+.bc.destaque .go{margin:0;padding:10px 18px;border-radius:10px;background:var(--c-acc);color:#04140d;font-size:15px;white-space:nowrap}
+.tag{display:inline-block;margin:0 0 6px;padding:2px 10px;border-radius:999px;background:#ff6a00;color:#1a0a00;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.hub-grid{grid-template-columns:1fr 1fr}
+@media(max-width:820px){.hub-grid{grid-template-columns:1fr}
+ .bc.destaque{flex-wrap:wrap;gap:12px 14px;padding:18px 16px}.bc.destaque .ic{width:64px;height:64px}.bc.destaque .ic svg{width:42px;height:42px}
+ .bc.destaque .tx{flex:1 1 calc(100% - 90px)}.bc.destaque h2{font-size:24px}.bc.destaque .go{flex:1 1 100%;flex-direction:row;justify-content:center;padding:12px;font-size:15px}}
