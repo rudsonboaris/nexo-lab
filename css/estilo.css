@@ -147,7 +147,7 @@ a.marca{text-decoration:none;color:inherit}
 .menu a{padding:9px 16px;border-radius:999px;border:1px solid transparent;color:var(--c-mut);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
 .menu a:hover{color:var(--c-text);border-color:var(--c-metal2)}
 .menu a[aria-current="page"]{color:var(--c-acc);border-color:var(--c-acc);background:#0b3d2a}
-@media(max-width:700px){.topo{flex-wrap:wrap;row-gap:10px}.menu{order:3;flex:1 1 100%;justify-content:stretch}.menu a{flex:1;text-align:center;padding:10px 4px;font-size:14px}}
+@media(max-width:1060px){.topo{flex-wrap:wrap;row-gap:10px}.menu{order:3;flex:1 1 100%;justify-content:stretch}.menu a{flex:1;text-align:center;padding:10px 4px;font-size:14px}}
 
 .btn svg{flex:none}
 @media(max-width:700px){.topo .btn[data-share] .lbl{display:none}.topo .btn[data-share]{padding:6px 11px}}
