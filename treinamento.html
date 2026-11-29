@@ -74,6 +74,9 @@
 #bCert{display:none}
 .miss-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.miss-h h2{margin:0}
 </style>
+<script src="js/config.js"></script>
+<script src="js/sessao.js" defer></script>
+<script src="js/contato.js" defer></script>
 </head>
 <body>
 <div class="topo"><a class="marca" href="bancadas.html"><b>Laboratório</b><small>Treinamento online gratuito</small></a><nav class="menu" aria-label="Escolher bancada"><a href="bancadas.html">Início</a><a href="treinamento.html" aria-current="page">Robô</a><a href="clp.html">CLP</a><a href="motor.html">Motor</a></nav><div class="user"><span id="usr"></span><button class="btn sm" id="bAjuda" type="button">Como usar</button><button class="btn sm" type="button" data-share aria-label="Compartilhar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span class="lbl">Compartilhar</span></button><button class="btn sm" id="sair" type="button">Sair</button></div></div>
@@ -122,7 +125,7 @@
   </div>
 </section>
 </main>
-<footer class="rodape">Ambiente de treinamento desenvolvido por <b>Rudson Boaris</b> · © 2026 · Todos os direitos reservados.</footer>
+<footer class="rodape"><a href="professores.html">Para professores e empresas</a> · <a href="privacidade.html">Privacidade</a> · <a href="#" data-contato="">WhatsApp</a><br>Ambiente de treinamento desenvolvido por <b>Rudson Boaris</b> · © 2026 · Todos os direitos reservados.</footer>
 <div id="ajuda" role="dialog" aria-modal="true" aria-labelledby="ajudaT"><div class="ajuda-card"><div id="ajudaT"></div><div class="cert-act"><button class="btn btn-primary" id="ajudaOk" type="button">OK</button></div></div></div>
 <div id="cert" role="dialog" aria-modal="true" aria-labelledby="certT"><div class="cert-card">
   <p class="k">CERTIFICADO DE CONCLUSÃO</p><h2 id="certT">Treinamento Online de Robótica Industrial</h2><p class="cur">Ambiente simulado de operação de robô de 6 eixos</p>

@@ -9,6 +9,9 @@
 <link rel="stylesheet" href="css/estilo.css">
 <script src="js/compartilhar.js" defer></script>
 <script src="js/treino-comum.js"></script>
+<script src="js/config.js"></script>
+<script src="js/sessao.js" defer></script>
+<script src="js/contato.js" defer></script>
 </head>
 <body>
 <div class="topo"><a class="marca" href="bancadas.html"><b>Laboratório</b><small>Treinamento online gratuito</small></a><nav class="menu" aria-label="Escolher bancada"><a href="bancadas.html" aria-current="page">Início</a><a href="treinamento.html">Robô</a><a href="clp.html">CLP</a><a href="motor.html">Motor</a></nav><div class="user"><span id="usr"></span><button class="btn sm" type="button" data-share aria-label="Compartilhar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span class="lbl">Compartilhar</span></button><button class="btn sm" id="sair" type="button">Sair</button></div></div>
@@ -20,9 +23,10 @@
     <a class="bc" id="b-clp" href="clp.html"><span class="ic"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="30" height="26" rx="3"/><path d="M5 15h30M5 26h30"/><circle cx="12" cy="11" r="1.2"/><circle cx="19" cy="11" r="1.2"/><circle cx="26" cy="11" r="1.2"/><circle cx="12" cy="30" r="1.2"/><circle cx="19" cy="30" r="1.2"/><circle cx="26" cy="30" r="1.2"/><path d="M11 20.5h4M19 20.5h10"/></svg></span><div class="tx"><h2>CLP</h2><p>Alimentação, entradas, saídas e diagnóstico.</p><span class="done">✓ Certificado conquistado</span></div><span class="go">4 desafios <i>›</i></span></a>
     <a class="bc" id="b-motor" href="motor.html"><span class="ic"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="22" height="18" rx="4"/><path d="M27 20h9M11 11v18M16 11v18M21 11v18M9 29v4M23 29v4M6 33h20"/></svg></span><div class="tx"><h2>Motor trifásico</h2><p>12 pontas, 220, 380 ou 440 V e inversão.</p><span class="done">✓ Certificado conquistado</span></div><span class="go">5 desafios <i>›</i></span></a>
   </div>
+  <div class="prof"><div><b>É professor ou tem uma empresa?</b><span>Veja o roteiro de aula de 30 minutos e fale comigo no WhatsApp.</span></div><span class="pb"><a class="btn sm" href="professores.html">Para professores</a><a class="btn btn-primary sm" href="#" data-contato="como usar na minha escola ou empresa">WhatsApp</a></span></div>
   <p class="nota" style="margin-top:18px">Simulador educacional. Nada aqui controla equipamentos reais nem usa tensão real.</p>
 </main>
-<footer class="rodape">Ambiente de treinamento desenvolvido por <b>Rudson Boaris</b> · © 2026 · Todos os direitos reservados.</footer>
+<footer class="rodape"><a href="professores.html">Para professores e empresas</a> · <a href="privacidade.html">Privacidade</a> · <a href="#" data-contato="">WhatsApp</a><br>Ambiente de treinamento desenvolvido por <b>Rudson Boaris</b> · © 2026 · Todos os direitos reservados.</footer>
 <script>
 (function(){var S=JSON.parse(sessionStorage.getItem('treino')||'null')||{nome:''},ok={};try{ok=JSON.parse(sessionStorage.getItem('treino_ok')||'{}')}catch(e){}
 document.getElementById('saud').textContent=(S.nome?S.nome+', e':'E')+'scolha uma bancada';

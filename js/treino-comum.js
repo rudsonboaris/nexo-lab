@@ -54,6 +54,6 @@
   window.MTA = MTA;
   document.addEventListener('DOMContentLoaded', function () {
     var u = document.getElementById('usr'); if (u) u.textContent = MTA.completo();
-    var s = document.getElementById('sair'); if (s) s.onclick = function () { sessionStorage.removeItem('treino'); sessionStorage.removeItem('treino_ok'); location.href = 'index.html'; };
+    var s = document.getElementById('sair'); if (s) s.onclick = function () { if (window.MTSessao) MTSessao.fim(); sessionStorage.removeItem('treino_seg'); sessionStorage.removeItem('treino'); sessionStorage.removeItem('treino_ok'); location.href = 'index.html'; };
   });
 })();

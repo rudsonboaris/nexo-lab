@@ -28,6 +28,9 @@
 details{background:var(--c-surf);border:1px solid var(--c-metal);border-radius:12px;padding:10px 14px;color:var(--c-mut);font-size:14px;margin-top:12px}
 summary{cursor:pointer;color:var(--c-text);font-weight:700}details p{margin:8px 0 0}details b{color:var(--c-text)}
 </style>
+<script src="js/config.js"></script>
+<script src="js/sessao.js" defer></script>
+<script src="js/contato.js" defer></script>
 </head>
 <body>
 <div class="topo"><a class="marca" href="bancadas.html"><b>Laboratório</b><small>Treinamento online gratuito</small></a><nav class="menu" aria-label="Escolher bancada"><a href="bancadas.html">Início</a><a href="treinamento.html">Robô</a><a href="clp.html" aria-current="page">CLP</a><a href="motor.html">Motor</a></nav><div class="user"><span id="usr"></span><button class="btn sm" type="button" data-share aria-label="Compartilhar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span class="lbl">Compartilhar</span></button><button class="btn sm" id="sair" type="button">Sair</button></div></div>
@@ -177,6 +180,6 @@ $('cCert').onclick=showCert;
 let ultimaLarg=innerWidth<760;addEventListener('resize',()=>{const p=innerWidth<760;if(p!==ultimaLarg){ultimaLarg=p;desenhar();recalc()}});
 desenhar();res=CL.avaliar(fio.wires,st);recalc();coach(F('{n}, siga os desafios abaixo ou use o modo livre. Comece energizando a bancada.'));
 </script>
-<footer class="rodape">Ambiente de treinamento desenvolvido por <b>Rudson Boaris</b> · © 2026 · Todos os direitos reservados.</footer>
+<footer class="rodape"><a href="professores.html">Para professores e empresas</a> · <a href="privacidade.html">Privacidade</a> · <a href="#" data-contato="">WhatsApp</a><br>Ambiente de treinamento desenvolvido por <b>Rudson Boaris</b> · © 2026 · Todos os direitos reservados.</footer>
 </body>
 </html>

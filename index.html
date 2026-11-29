@@ -25,6 +25,7 @@
 <script src="js/config.js"></script>
 <script src="js/demo-entrada.js" defer></script>
 <script src="js/compartilhar.js" defer></script>
+<script src="js/contato.js" defer></script>
 </head>
 <body>
 <main class="entrada">
@@ -40,7 +41,7 @@
         <button id="env" class="btn btn-primary" type="submit" disabled>Enviar</button>
       </form>
       <button id="bOk" class="btn btn-primary" type="button">OK, entendi. Escolher a bancada</button>
-      <p class="priv">Sua participação é registrada com nome, sobrenome, data e hora.</p>
+      <p class="priv">Sua participação é registrada com nome, sobrenome, data, hora e tempo de uso. <a href="privacidade.html">Privacidade</a></p>
     </div>
     <p style="margin:14px 0 0"><button class="btn sm" type="button" data-share><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg> Compartilhar com um amigo</button></p>
   </section>
@@ -51,7 +52,7 @@
     <span class="cap">Demonstração: o robô pega e leva a peça, sozinho</span>
   </div>
 </main>
-<footer class="rodape">Ambiente de treinamento desenvolvido por <b>Rudson Boaris</b> · © 2026 · Todos os direitos reservados.</footer>
+<footer class="rodape"><a href="professores.html">Para professores e empresas</a> · <a href="privacidade.html">Privacidade</a> · <a href="#" data-contato="">WhatsApp</a><br>Ambiente de treinamento desenvolvido por <b>Rudson Boaris</b> · © 2026 · Todos os direitos reservados.</footer>
 <script src="js/instrucoes.js"></script>
 <script>
 (function () {
@@ -81,8 +82,9 @@
     .then(function () { return ia('Como posso chamar você? Pode digitar nome e sobrenome.'); })
     .then(function () { pronto('Nome e sobrenome'); });
   function concluir() {
-    sessionStorage.setItem('treino', JSON.stringify({ nome: nome, sobrenome: sobrenome, entrada: new Date().toISOString() }));
-    enviar({ nome: nome, sobrenome: sobrenome, dataHora: agoraSP() });
+    var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    sessionStorage.setItem('treino', JSON.stringify({ nome: nome, sobrenome: sobrenome, id: id, entrada: new Date().toISOString() })); sessionStorage.removeItem('treino_seg');
+    enviar({ nome: nome, sobrenome: sobrenome, id: id, dataHora: agoraSP() });
     ia('Pronto, ' + esc(nome) + '. Sua participação foi registrada.').then(function () { return ia(window.INSTRUCOES(nome)); })
       .then(function () { f.style.display = 'none'; ok.style.display = 'block'; ok.focus(); });
   }

@@ -7,11 +7,14 @@ com um botão OK). Depois a pessoa entra no treinamento, onde é chamada pelo no
 COMO ABRIR NO COMPUTADOR: extraia o ZIP e dê dois cliques em index.html (Google Chrome).
 Sem a planilha configurada, o treinamento funciona normalmente; só não registra as entradas.
 
-PLANILHA DO GOOGLE (registro de Nome, Sobrenome e Data e Hora, nas colunas A, B e C da primeira aba):
+PLANILHA DO GOOGLE (primeira aba: A Nome, B Sobrenome, C Data e Hora da entrada, D Último sinal, E Tempo ativo em minutos, F Bancada, G Saiu pelo botão, H Código da visita):
 1) Na planilha: Extensões > Apps Script. Apague o código de exemplo e cole o conteúdo de apps-script/Codigo.gs. Salve.
 2) Implantar > Nova implantação > tipo "Aplicativo da Web". Executar como: Eu. Quem tem acesso: Qualquer pessoa.
    Para trocar o código depois: Implantar > Gerenciar implantações > lápis > Versão: Nova versão > Implantar (o endereço continua o mesmo).
 3) O endereço que termina em /exec já está em js/config.js (urlPlanilha).
+TEMPO DE USO: js/sessao.js conta só o tempo com a página visível e em uso (toque, clique, tecla ou rolagem nos últimos 2 minutos) e envia a cada 1 minuto,
+ao fechar a página e ao tocar em Sair. A saída é estimada pelo último sinal. Ao trocar o código da planilha, publique uma NOVA VERSÃO (passo 2).
+PÁGINAS: professores.html (roteiro de aula e contato), privacidade.html. O WhatsApp de contato fica em js/contato.js.
 Atenção: quem tiver esse endereço consegue enviar registros. Os nomes são digitados pela pessoa e não são verificados.
 
 PUBLICAÇÃO NO GITHUB PAGES: crie um repositório público, envie todo o conteúdo desta pasta, e em Settings > Pages escolha
