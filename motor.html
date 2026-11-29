@@ -7,6 +7,7 @@
 <script>if(!sessionStorage.getItem('treino'))location.replace('index.html');</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f14'/%3E%3Cpath d='M8 25V15l10-6 6 4' stroke='%23ff6a00' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/estilo.css">
+<script src="js/compartilhar.js" defer></script>
 <style>
 .lab-main{width:100%;max-width:1000px;margin:0 auto;padding:16px 14px 24px}
 .lab-main h1{font-size:clamp(22px,4vw,32px);margin:0 0 4px}
@@ -34,7 +35,7 @@ summary{cursor:pointer;color:var(--c-text);font-weight:700}details p{margin:8px 
 </style>
 </head>
 <body>
-<div class="topo"><a class="marca" href="bancadas.html"><b>Laboratório</b><small>Treinamento online gratuito</small></a><nav class="menu" aria-label="Escolher bancada"><a href="bancadas.html">Início</a><a href="treinamento.html">Robô</a><a href="clp.html">CLP</a><a href="motor.html" aria-current="page">Motor</a></nav><div class="user"><span id="usr"></span><button class="btn sm" id="sair" type="button">Sair</button></div></div>
+<div class="topo"><a class="marca" href="bancadas.html"><b>Laboratório</b><small>Treinamento online gratuito</small></a><nav class="menu" aria-label="Escolher bancada"><a href="bancadas.html">Início</a><a href="treinamento.html">Robô</a><a href="clp.html">CLP</a><a href="motor.html" aria-current="page">Motor</a></nav><div class="user"><span id="usr"></span><button class="btn sm" type="button" data-share aria-label="Compartilhar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span class="lbl">Compartilhar</span></button><button class="btn sm" id="sair" type="button">Sair</button></div></div>
 <main class="lab-main">
 <h1>Motor trifásico de 12 terminais</h1>
 <p class="sub">Identifique os terminais, feche as bobinas conforme a tensão da rede e ligue o motor. Tudo simulado, sem tensão real.</p>

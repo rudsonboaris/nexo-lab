@@ -6,9 +6,25 @@
 <title>Laboratório de Treinamento Online | Robótica Industrial</title>
 <meta name="description" content="Ambiente online de treinamento em robótica industrial: opere um robô articulado de 6 eixos por um Teach Pendant virtual.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f14'/%3E%3Cpath d='M8 25V15l10-6 6 4' stroke='%23ff6a00' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='13' r='3' fill='%232ee6a6'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Laboratório de treinamento online">
+<meta property="og:title" content="Laboratório de treinamento online gratuito">
+<meta property="og:description" content="Robô industrial, CLP e motor trifásico em simuladores 3D, direto no navegador. Grátis, com certificado.">
+<meta property="og:url" content="https://rudsonboaris.github.io/laboratorio-treinamento/">
+<meta property="og:image" content="https://rudsonboaris.github.io/laboratorio-treinamento/media/og-laboratorio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Robô industrial em 3D com o título Laboratório de treinamento online">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Laboratório de treinamento online gratuito">
+<meta name="twitter:description" content="Robô industrial, CLP e motor trifásico em simuladores 3D, direto no navegador.">
+<meta name="twitter:image" content="https://rudsonboaris.github.io/laboratorio-treinamento/media/og-laboratorio.jpg">
+<link rel="canonical" href="https://rudsonboaris.github.io/laboratorio-treinamento/">
 <link rel="stylesheet" href="css/estilo.css">
 <script src="js/config.js"></script>
 <script src="js/demo-entrada.js" defer></script>
+<script src="js/compartilhar.js" defer></script>
 </head>
 <body>
 <main class="entrada">
@@ -26,6 +42,7 @@
       <button id="bOk" class="btn btn-primary" type="button">OK, entendi. Escolher a bancada</button>
       <p class="priv">Sua participação é registrada com nome, sobrenome, data e hora.</p>
     </div>
+    <p style="margin:14px 0 0"><button class="btn sm" type="button" data-share><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg> Compartilhar com um amigo</button></p>
   </section>
   <div class="demo3d" id="demoBox" role="img" aria-label="Demonstração em 3D: o robô pega uma peça e a leva para outro ponto da bancada">
     <video id="demoVid" class="demo-vid" src="media/demo-robo.mp4" poster="media/demo-robo.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
