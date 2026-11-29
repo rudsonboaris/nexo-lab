@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bancadas | Laboratório de Treinamento Online</title>
+<script>if(!sessionStorage.getItem('treino'))location.replace('index.html');</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f14'/%3E%3Cpath d='M8 25V15l10-6 6 4' stroke='%23ff6a00' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/estilo.css">
+<script src="js/treino-comum.js"></script>
+</head>
+<body>
+<div class="topo"><div class="marca"><b>Laboratório de Treinamento</b><small>Bancadas de treinamento</small></div><div class="user"><span id="usr"></span><button class="btn sm" id="sair" type="button">Sair</button></div></div>
+<main class="hub">
+  <h1 id="saud">Escolha uma bancada</h1>
+  <p class="lead">Três ambientes de treinamento simulados. Conclua os desafios de cada um para receber o certificado.</p>
+  <div class="hub-grid">
+    <a class="bc" id="b-treinamento" href="treinamento.html"><span class="ic">🤖</span><h2>Robô industrial</h2><p>Opere um robô de 6 eixos pelo Teach Pendant virtual: eixos, coordenadas, garra, pontos e segurança.</p><span class="done">✓ Certificado conquistado</span><span class="go">8 missões →</span></a>
+    <a class="bc" id="b-clp" href="clp.html"><span class="ic">🎛️</span><h2>CLP</h2><p>Ligue um CLP: alimentação, entrada de 24 Vcc, saída com sinaleiro e botão NF, com diagnóstico das ligações.</p><span class="done">✓ Certificado conquistado</span><span class="go">4 desafios →</span></a>
+    <a class="bc" id="b-motor" href="motor.html"><span class="ic">⚙️</span><h2>Motor trifásico</h2><p>Feche as 12 pontas do motor para 220, 380 ou 440 V, ligue na rede e inverta o sentido de giro.</p><span class="done">✓ Certificado conquistado</span><span class="go">5 desafios →</span></a>
+  </div>
+  <p class="nota" style="margin-top:18px">Simulador educacional. Nada aqui controla equipamentos reais nem usa tensão real.</p>
+</main>
+<footer class="rodape">Ambiente de treinamento desenvolvido por <b>Rudson Boaris</b> · © 2026 · Todos os direitos reservados.</footer>
+<script>
+(function(){var S=JSON.parse(sessionStorage.getItem('treino')||'null')||{nome:''},ok={};try{ok=JSON.parse(sessionStorage.getItem('treino_ok')||'{}')}catch(e){}
+document.getElementById('saud').textContent=(S.nome?S.nome+', e':'E')+'scolha uma bancada';
+Object.keys(ok).forEach(function(k){var a=document.getElementById('b-'+k);if(a)a.classList.add('ok')});})();
+</script>
+</body>
+</html>

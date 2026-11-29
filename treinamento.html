@@ -75,7 +75,7 @@
 </style>
 </head>
 <body>
-<div class="topo"><div class="marca"><b>Laboratório de Treinamento</b><small>Robótica industrial</small></div><div class="user"><span id="usr"></span><button class="btn sm" id="bAjuda" type="button">Como usar</button><button class="btn sm" id="sair" type="button">Sair</button></div></div>
+<div class="topo"><div class="marca"><b>Laboratório de Treinamento</b><small>Robótica industrial</small></div><div class="user"><a class="btn sm" href="bancadas.html">Bancadas</a><span id="usr"></span><button class="btn sm" id="bAjuda" type="button">Como usar</button><button class="btn sm" id="sair" type="button">Sair</button></div></div>
 <main class="lab-main">
 <div class="boas"><h1 id="saud">Seja bem-vindo ao ambiente de laboratório de treinamento online.</h1><p id="coach"></p></div>
 <p class="aviso" role="note"><b>Simulador educacional.</b> Estes comandos não controlam nenhum equipamento físico. O robô é didático, inspirado na robótica industrial, e não reproduz um modelo específico.</p>
@@ -300,13 +300,13 @@ function setFree(v){free=v;$('tMis').setAttribute('aria-pressed',String(!v));$('
 const dataHora=d=>d.toLocaleDateString('pt-BR')+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 function certCheck(){const all=doneM.every(Boolean);$('bCert').style.display=all?'inline-flex':'none';
   if(!free&&!certShown&&all){certShown=true;concluidoEm=new Date();showCert()}}
-function showCert(){$('certNome').textContent=COMPLETO;$('certData').textContent=dataHora(concluidoEm||new Date());$('cert').classList.add('on');$('certFechar').focus()}
+function showCert(){try{const o=JSON.parse(sessionStorage.getItem('treino_ok')||'{}');o.treinamento=1;sessionStorage.setItem('treino_ok',JSON.stringify(o))}catch(e){}$('certNome').textContent=COMPLETO;$('certData').textContent=dataHora(concluidoEm||new Date());$('cert').classList.add('on');$('certFechar').focus()}
 $('bCert').onclick=showCert;$('certFechar').onclick=()=>$('cert').classList.remove('on');$('certImp').onclick=()=>window.print();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('cert').classList.remove('on');$('ajuda').classList.remove('on')}});
 $('bAjuda').onclick=()=>{$('ajudaT').innerHTML=INSTRUCOES(NOME);$('ajuda').classList.add('on');$('ajudaOk').focus()};$('ajudaOk').onclick=()=>$('ajuda').classList.remove('on');
 $('tMis').onclick=()=>setFree(false);$('tLiv').onclick=()=>setFree(true);
 $('saud').textContent=NOME+', seja bem-vindo ao ambiente de laboratório de treinamento online.';$('usr').textContent=COMPLETO;
-$('sair').onclick=()=>{sessionStorage.removeItem('treino');location.href='index.html'};
+$('sair').onclick=()=>{sessionStorage.removeItem('treino');sessionStorage.removeItem('treino_ok');location.href='index.html'};
 try{initView()}catch(e){loadFail(e);V=null}
 buildRows();renderPts();pickMission(0);updateModel();coach(NOME+', siga as missões abaixo ou use o modo livre. Comece pela Missão 01.');
 let last=performance.now(),acc=0;

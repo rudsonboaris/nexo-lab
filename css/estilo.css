@@ -80,3 +80,33 @@ h1,h2,h3{line-height:1.15;margin:0 0 .5em;letter-spacing:.02em}
 .nota{display:block;color:var(--c-mut);font-size:13px;margin:0 0 12px}
 .miss-h .nota{margin:2px 0 0}
 .b .nota{margin:10px 0 0}
+
+/* bancadas de CLP e motor (mesma identidade do treinamento) */
+.badge{align-self:flex-start;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--c-metal);border:1px solid var(--c-metal2);color:var(--c-text)}
+.badge.on{background:#0b3d2a;border-color:var(--c-acc);color:var(--c-acc)}
+.coach{margin:0 0 10px;color:var(--c-mut);min-height:1.4em}
+#mta-cert,#mta-ajuda{display:none;position:fixed;inset:0;z-index:200;background:#000b;align-items:center;justify-content:center;padding:14px;overflow:auto}
+#mta-cert.on,#mta-ajuda.on{display:flex}
+.mta-card{width:min(560px,100%);background:var(--c-surf);border:1px solid var(--c-metal2);border-radius:18px;padding:18px;box-shadow:0 24px 70px #000;text-align:center;border-color:var(--c-acc);padding:30px 26px;box-shadow:0 0 0 6px var(--c-bg),0 0 0 8px #2ee6a655,0 30px 80px #000}
+.mta-card.mta-ajuda{text-align:left;padding:20px}.mta-ajuda .mta-passos{padding-left:20px}.mta-ajuda .mta-passos li{margin-bottom:8px}
+.mta-k{letter-spacing:.3em;font-size:12px;color:var(--c-acc);margin:0 0 6px}
+.mta-card h2{font-size:clamp(22px,4.2vw,32px);margin:0 0 4px}.mta-c{color:var(--c-mut);margin:0 0 18px}
+.mta-nome{font-size:clamp(26px,6vw,44px);font-weight:700;color:var(--c-acc);margin:8px 0 12px;line-height:1.1}
+.mta-card p{margin:0 0 8px}
+.mta-sel{width:70px;height:70px;margin:14px auto 6px;border-radius:50%;border:3px solid var(--c-or);color:var(--c-or);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700}
+.mta-act{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}.mta-act[hidden]{display:none}
+@media print{body>*:not(#mta-cert){display:none!important}#mta-cert{position:static;display:block!important;background:#fff;padding:0}.mta-card{background:#fff;color:#111;box-shadow:none;border-color:#0a7a55}.mta-nome,.mta-k{color:#0a7a55}.mta-act{display:none}}
+/* central de bancadas */
+.hub{max-width:1100px;margin:0 auto;padding:26px 14px}
+.hub h1{font-size:clamp(26px,4.6vw,40px);margin:0 0 6px}
+.hub .lead{margin-bottom:22px}
+.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bc{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:18px;background:var(--c-surf);border:1px solid var(--c-metal);text-decoration:none;color:var(--c-text);transition:border-color .15s,transform .15s}
+.bc:hover{border-color:var(--c-acc);transform:translateY(-2px)}
+.bc .ic{font-size:34px;line-height:1}.bc h2{font-size:22px;margin:4px 0 0}.bc p{margin:0;color:var(--c-mut);font-size:15px}
+.bc .go{margin-top:auto;padding-top:10px;color:var(--c-acc);font-weight:700}
+.bc.ok{border-color:#2ea372}.bc .done{display:none;color:#7ef2be;font-size:13px;font-weight:700}.bc.ok .done{display:block}
+@media(max-width:820px){.hub-grid{grid-template-columns:1fr}}
+.topo{width:100%}.hub{width:100%}
+.topo .btn{white-space:nowrap}
+@media(max-width:600px){.topo .user span{display:none}.marca b{font-size:15px}}

@@ -14,8 +14,8 @@
 <main class="entrada">
   <section>
     <p class="selo">Laboratório de treinamento online</p>
-    <h1>Simulador de robô <em>industrial</em></h1>
-    <p class="nota">Ao concluir as 8 missões do treinamento, você recebe um certificado de conclusão.</p>
+    <h1>Laboratório de <em>treinamento</em> industrial</h1>
+    <p class="nota">Robô industrial, CLP e motor trifásico. Ao concluir os desafios de cada bancada, você recebe um certificado de conclusão.</p>
     <div class="chat-box">
       <div class="chat-h"><i></i><span>Assistente de treinamento</span></div>
       <div id="chat" role="log" aria-live="polite"></div>
@@ -23,7 +23,7 @@
         <input id="resp" type="text" maxlength="60" autocomplete="off" aria-label="Sua resposta" disabled>
         <button id="env" class="btn btn-primary" type="submit" disabled>Enviar</button>
       </form>
-      <button id="bOk" class="btn btn-primary" type="button">OK, entendi. Ir para o treinamento</button>
+      <button id="bOk" class="btn btn-primary" type="button">OK, entendi. Escolher a bancada</button>
       <p class="priv">Sua participação é registrada com nome, sobrenome, data e hora.</p>
     </div>
   </section>
@@ -59,7 +59,7 @@
   function agoraSP() { var m = new Date().toLocaleString('sv-SE', { timeZone: 'America/Sao_Paulo' }).match(/(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2}:\d{2})/); return m ? m[3] + '/' + m[2] + '/' + m[1] + ' ' + m[4] : ''; }
   function pronto(ph) { inp.disabled = false; env.disabled = false; inp.placeholder = ph; inp.value = ''; inp.focus(); }
   var passo = 0, nome = '', sobrenome = '';
-  ia('Olá! Seja bem-vindo ao <b>simulador de robô industrial</b>.')
+  ia('Olá! Seja bem-vindo ao <b>laboratório de treinamento online</b>.')
     .then(function () { return ia('Como posso chamar você?'); })
     .then(function () { pronto('Seu nome'); });
   f.addEventListener('submit', function (e) {
@@ -78,7 +78,7 @@
         .then(function () { f.style.display = 'none'; ok.style.display = 'block'; ok.focus(); });
     }
   });
-  ok.addEventListener('click', function () { ir('treinamento.html'); });
+  ok.addEventListener('click', function () { ir('bancadas.html'); });
 })();
 </script>
 </body>

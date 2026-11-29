@@ -19,3 +19,8 @@ PUBLICAÇÃO NO GITHUB PAGES: crie um repositório público, envie todo o conte�
 
 A biblioteca 3D (Three.js, licença MIT) está em js/vendor/ e não depende de internet. A fonte do título usa o Google Fonts.
 Simulador educacional: não controla equipamentos físicos.
+
+BANCADAS (robô, CLP e motor trifásico)
+Depois da conversa de entrada, a pessoa escolhe a bancada em bancadas.html: robô (treinamento.html, 8 missões), CLP (clp.html, 4 desafios)
+e motor trifásico (motor.html, 5 desafios). Cada bancada tem o próprio certificado. js/treino-comum.js cuida do nome e do certificado das
+bancadas de CLP e motor; js/fiacao.js, js/clp-logica.js e js/motor-logica.js são a lógica delas. Tudo é simulado, sem tensão real.
