@@ -156,3 +156,12 @@ a.marca{text-decoration:none;color:inherit}
 .prof{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:14px 16px;background:var(--c-surf);border:1px solid var(--c-metal);border-radius:14px}.prof b{display:block;font-size:17px}.prof span{color:var(--c-mut);font-size:14px}.prof .pb{display:flex;gap:8px;flex-wrap:wrap}.prof .pb .btn{color:inherit}.prof .pb .btn-primary{color:#04140d}.rodape a{color:var(--c-acc);text-decoration:none}.rodape a:hover{text-decoration:underline}
 
 .marca::before{background:url("../media/nexo-simbolo.svg") center/contain no-repeat!important;border:0!important;border-radius:0!important}.marca b i{font-style:normal;color:var(--c-acc)}.marca b{font-weight:800}.marca-e{margin:0 0 16px}@media(max-width:600px){.marca::before{background-size:contain!important}}
+
+/* toque: garante que links e botões respondam sempre no celular */
+a,button,.btn,.menu a,.bc{touch-action:manipulation;-webkit-tap-highlight-color:rgba(46,230,166,.25);cursor:pointer}
+.topo{position:relative;z-index:30}
+@media(max-width:1060px){.topo{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0b0f14}}
+
+/* aviso de carregamento ao navegar */
+#navBar{position:fixed;left:0;right:0;top:0;z-index:9999;padding:8px 12px;text-align:center;font:700 14px/1.2 'Exo 2',system-ui,sans-serif;color:#0b0f14;background:#2ee6a6;transform:translateY(-100%);transition:transform .12s}
+#navBar.on{transform:none}
