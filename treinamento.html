@@ -81,8 +81,9 @@
 <body>
 <div class="topo"><a class="marca" href="bancadas.html"><b>Nexo <i>Lab</i></b><small>Treinamento industrial online</small></a><nav class="menu" aria-label="Escolher bancada"><a href="bancadas.html">Início</a><a href="treinamento.html" aria-current="page">Robô</a><a href="clp.html">CLP</a><a href="motor.html">Motor</a></nav><div class="user"><span id="usr"></span><button class="btn sm" id="bAjuda" type="button">Como usar</button><button class="btn sm" type="button" data-share aria-label="Compartilhar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span class="lbl">Compartilhar</span></button><button class="btn sm" id="sair" type="button">Sair</button></div></div>
 <main class="lab-main">
-<div class="boas"><h1 id="saud">Robô industrial</h1><p id="coach"></p></div>
-<p class="aviso" role="note"><b>Simulador educacional.</b> Estes comandos não controlam nenhum equipamento físico. O robô é didático, inspirado na robótica industrial, e não reproduz um modelo específico.</p>
+<h1>Robô industrial</h1>
+<p class="sub">Opere um robô de 6 eixos pelo Teach Pendant virtual. Tudo simulado, sem equipamento real.</p>
+<p id="coach" class="coach" role="status" aria-live="polite"></p>
 <div class="robo-grid">
   <section class="view" aria-label="Robô industrial em 3D">
     <div id="cv"></div><div id="vMsg">Carregando o 3D…</div>
@@ -124,6 +125,7 @@
     <div class="mact"><button class="btn" id="mHb" type="button">Dica</button><button class="btn btn-primary" id="mNext" type="button" disabled>Próxima missão</button><button class="btn" id="bCert" type="button">Ver meu certificado</button></div>
   </div>
 </section>
+<p class="nota" role="note" style="margin-top:14px"><b>Simulador educacional.</b> Estes comandos não controlam nenhum equipamento físico. O robô é didático, inspirado na robótica industrial, e não reproduz um modelo específico.</p>
 </main>
 <footer class="rodape"><a href="professores.html">Para professores e empresas</a> · <a href="privacidade.html">Privacidade</a> · <a href="#" data-contato="">WhatsApp</a><br><b>NEXO LAB</b> · Ambiente de treinamento desenvolvido por <b>Rudson Boaris</b> · © 2026 · Todos os direitos reservados.</footer>
 <div id="ajuda" role="dialog" aria-modal="true" aria-labelledby="ajudaT"><div class="ajuda-card"><div id="ajudaT"></div><div class="cert-act"><button class="btn btn-primary" id="ajudaOk" type="button">OK</button></div></div></div>
