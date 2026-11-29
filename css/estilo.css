@@ -154,3 +154,5 @@ a.marca{text-decoration:none;color:inherit}
 @media print{#cert-share,#certShare,#mta-sh{display:none!important}}
 
 .prof{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:14px 16px;background:var(--c-surf);border:1px solid var(--c-metal);border-radius:14px}.prof b{display:block;font-size:17px}.prof span{color:var(--c-mut);font-size:14px}.prof .pb{display:flex;gap:8px;flex-wrap:wrap}.prof .pb .btn{color:inherit}.prof .pb .btn-primary{color:#04140d}.rodape a{color:var(--c-acc);text-decoration:none}.rodape a:hover{text-decoration:underline}
+
+.marca::before{background:url("../media/nexo-simbolo.svg") center/contain no-repeat!important;border:0!important;border-radius:0!important}.marca b i{font-style:normal;color:var(--c-acc)}.marca b{font-weight:800}.marca-e{margin:0 0 16px}@media(max-width:600px){.marca::before{background-size:contain!important}}

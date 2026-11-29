@@ -35,14 +35,14 @@
     marcar(pag);
     if (!certEl) {
       certEl = document.createElement('div'); certEl.id = 'mta-cert'; certEl.setAttribute('role', 'dialog'); certEl.setAttribute('aria-modal', 'true');
-      certEl.innerHTML = '<div class="mta-card"><p class="mta-k">CERTIFICADO DE CONCLUSÃO</p><h2 id="mta-t"></h2><p class="mta-c">Laboratório de Treinamento Online</p>' +
+      certEl.innerHTML = '<div class="mta-card"><p class="mta-k">CERTIFICADO DE CONCLUSÃO</p><h2 id="mta-t"></h2><p class="mta-c">NEXO LAB · Treinamento industrial online</p>' +
         '<p>Certificamos que</p><div class="mta-nome" id="mta-nome"></div><p id="mta-txt"></p><p><b id="mta-data"></b></p><div class="mta-sel" aria-hidden="true">✓</div>' +
         '<p class="nota" style="margin-top:14px">Ambiente de treinamento desenvolvido por Rudson Boaris · © 2026 · Todos os direitos reservados</p>' +
         '<div class="mta-act"><button class="btn btn-primary" id="mta-x" type="button">Fechar</button><button class="btn" id="mta-p" type="button">Imprimir</button><button class="btn" id="mta-sh" type="button">Compartilhar</button></div></div>';
       document.body.appendChild(certEl);
       certEl.querySelector('#mta-x').onclick = function () { certEl.classList.remove('on'); };
       certEl.querySelector('#mta-p').onclick = function () { window.print(); };
-      certEl.querySelector('#mta-sh').onclick = function () { if (window.MTShare) window.MTShare('Ganhei o certificado "' + certEl.querySelector('#mta-t').textContent + '" no Laboratório de treinamento online gratuito! Teste você também:'); };
+      certEl.querySelector('#mta-sh').onclick = function () { if (window.MTShare) window.MTShare('Ganhei o certificado "' + certEl.querySelector('#mta-t').textContent + '" no NEXO LAB, treinamento industrial online gratuito! Teste você também:'); };
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') certEl.classList.remove('on'); });
     }
     certEl.querySelector('#mta-t').textContent = op.titulo;

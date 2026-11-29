@@ -6,7 +6,7 @@ window.MT_CONTATO = {
 (function () {
   'use strict';
   function link(assunto) {
-    var C = window.MT_CONTATO || {}, msg = 'Olá! Vi o Laboratório de treinamento online e quero saber mais sobre ' + (assunto || 'como usar na minha escola ou empresa') + '.';
+    var C = window.MT_CONTATO || {}, msg = 'Olá! Vi o NEXO LAB e quero saber mais sobre ' + (assunto || 'como usar na minha escola ou empresa') + '.';
     var w = String(C.whatsapp || '').replace(/\D/g, '');
     if (w.length >= 10) { if (w.length <= 11) w = '55' + w; return 'https://wa.me/' + w + '?text=' + encodeURIComponent(msg); }
     if (C.email) return 'mailto:' + C.email + '?subject=' + encodeURIComponent('Laboratório de treinamento') + '&body=' + encodeURIComponent(msg);

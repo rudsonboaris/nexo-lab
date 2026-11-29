@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Laboratório de Treinamento Online | Robótica Industrial</title>
+<title>Robô industrial | NEXO LAB</title>
 <script>if(!sessionStorage.getItem('treino'))location.replace('index.html');</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f14'/%3E%3Cpath d='M8 25V15l10-6 6 4' stroke='%23ff6a00' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='13' r='3' fill='%232ee6a6'/%3E%3C/svg%3E">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/estilo.css">
 <script src="js/compartilhar.js" defer></script>
 <style>
@@ -79,9 +79,9 @@
 <script src="js/contato.js" defer></script>
 </head>
 <body>
-<div class="topo"><a class="marca" href="bancadas.html"><b>Laboratório</b><small>Treinamento online gratuito</small></a><nav class="menu" aria-label="Escolher bancada"><a href="bancadas.html">Início</a><a href="treinamento.html" aria-current="page">Robô</a><a href="clp.html">CLP</a><a href="motor.html">Motor</a></nav><div class="user"><span id="usr"></span><button class="btn sm" id="bAjuda" type="button">Como usar</button><button class="btn sm" type="button" data-share aria-label="Compartilhar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span class="lbl">Compartilhar</span></button><button class="btn sm" id="sair" type="button">Sair</button></div></div>
+<div class="topo"><a class="marca" href="bancadas.html"><b>Nexo <i>Lab</i></b><small>Treinamento industrial online</small></a><nav class="menu" aria-label="Escolher bancada"><a href="bancadas.html">Início</a><a href="treinamento.html" aria-current="page">Robô</a><a href="clp.html">CLP</a><a href="motor.html">Motor</a></nav><div class="user"><span id="usr"></span><button class="btn sm" id="bAjuda" type="button">Como usar</button><button class="btn sm" type="button" data-share aria-label="Compartilhar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span class="lbl">Compartilhar</span></button><button class="btn sm" id="sair" type="button">Sair</button></div></div>
 <main class="lab-main">
-<div class="boas"><h1 id="saud">Seja bem-vindo ao ambiente de laboratório de treinamento online.</h1><p id="coach"></p></div>
+<div class="boas"><h1 id="saud">Seja bem-vindo ao NEXO LAB.</h1><p id="coach"></p></div>
 <p class="aviso" role="note"><b>Simulador educacional.</b> Estes comandos não controlam nenhum equipamento físico. O robô é didático, inspirado na robótica industrial, e não reproduz um modelo específico.</p>
 <div class="robo-grid">
   <section class="view" aria-label="Robô industrial em 3D">
@@ -125,7 +125,7 @@
   </div>
 </section>
 </main>
-<footer class="rodape"><a href="professores.html">Para professores e empresas</a> · <a href="privacidade.html">Privacidade</a> · <a href="#" data-contato="">WhatsApp</a><br>Ambiente de treinamento desenvolvido por <b>Rudson Boaris</b> · © 2026 · Todos os direitos reservados.</footer>
+<footer class="rodape"><a href="professores.html">Para professores e empresas</a> · <a href="privacidade.html">Privacidade</a> · <a href="#" data-contato="">WhatsApp</a><br><b>NEXO LAB</b> · Ambiente de treinamento desenvolvido por <b>Rudson Boaris</b> · © 2026 · Todos os direitos reservados.</footer>
 <div id="ajuda" role="dialog" aria-modal="true" aria-labelledby="ajudaT"><div class="ajuda-card"><div id="ajudaT"></div><div class="cert-act"><button class="btn btn-primary" id="ajudaOk" type="button">OK</button></div></div></div>
 <div id="cert" role="dialog" aria-modal="true" aria-labelledby="certT"><div class="cert-card">
   <p class="k">CERTIFICADO DE CONCLUSÃO</p><h2 id="certT">Treinamento Online de Robótica Industrial</h2><p class="cur">Ambiente simulado de operação de robô de 6 eixos</p>
@@ -305,11 +305,11 @@ const dataHora=d=>d.toLocaleDateString('pt-BR')+' às '+d.toLocaleTimeString('pt
 function certCheck(){const all=doneM.every(Boolean);$('bCert').style.display=all?'inline-flex':'none';
   if(!free&&!certShown&&all){certShown=true;concluidoEm=new Date();showCert()}}
 function showCert(){try{const o=JSON.parse(sessionStorage.getItem('treino_ok')||'{}');o.treinamento=1;sessionStorage.setItem('treino_ok',JSON.stringify(o))}catch(e){}$('certNome').textContent=COMPLETO;$('certData').textContent=dataHora(concluidoEm||new Date());$('cert').classList.add('on');$('certFechar').focus()}
-$('bCert').onclick=showCert;$('certFechar').onclick=()=>$('cert').classList.remove('on');$('certImp').onclick=()=>window.print();$('certShare').onclick=()=>window.MTShare&&window.MTShare('Ganhei o certificado de Treinamento Online de Robótica Industrial no Laboratório de treinamento online gratuito! Teste você também:');
+$('bCert').onclick=showCert;$('certFechar').onclick=()=>$('cert').classList.remove('on');$('certImp').onclick=()=>window.print();$('certShare').onclick=()=>window.MTShare&&window.MTShare('Ganhei o certificado de Treinamento Online de Robótica Industrial no NEXO LAB, treinamento industrial online gratuito! Teste você também:');
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('cert').classList.remove('on');$('ajuda').classList.remove('on')}});
 $('bAjuda').onclick=()=>{$('ajudaT').innerHTML=INSTRUCOES(NOME);$('ajuda').classList.add('on');$('ajudaOk').focus()};$('ajudaOk').onclick=()=>$('ajuda').classList.remove('on');
 $('tMis').onclick=()=>setFree(false);$('tLiv').onclick=()=>setFree(true);
-$('saud').textContent=NOME+', seja bem-vindo ao ambiente de laboratório de treinamento online.';$('usr').textContent=COMPLETO;
+$('saud').textContent=NOME+', seja bem-vindo ao NEXO LAB.';$('usr').textContent=COMPLETO;
 $('sair').onclick=()=>{sessionStorage.removeItem('treino');sessionStorage.removeItem('treino_ok');location.href='index.html'};
 try{initView()}catch(e){loadFail(e);V=null}
 buildRows();renderPts();pickMission(0);updateModel();coach(NOME+', siga as missões abaixo ou use o modo livre. Comece pela Missão 01.');

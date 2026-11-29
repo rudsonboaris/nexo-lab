@@ -1,4 +1,4 @@
-LABORATÓRIO DE TREINAMENTO ONLINE | Robótica industrial
+NEXO LAB | Treinamento industrial online
 Desenvolvido por Rudson Boaris. Todos os direitos reservados.
 
 FLUXO: a tela inicial é uma conversa com um assistente (pergunta o nome, depois o sobrenome, registra a participação e mostra as instruções

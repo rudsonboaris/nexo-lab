@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bancadas | Laboratório de Treinamento Online</title>
+<title>Bancadas | NEXO LAB</title>
 <script>if(!sessionStorage.getItem('treino'))location.replace('index.html');</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f14'/%3E%3Cpath d='M8 25V15l10-6 6 4' stroke='%23ff6a00' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/estilo.css">
 <script src="js/compartilhar.js" defer></script>
 <script src="js/treino-comum.js"></script>
@@ -14,7 +14,7 @@
 <script src="js/contato.js" defer></script>
 </head>
 <body>
-<div class="topo"><a class="marca" href="bancadas.html"><b>Laboratório</b><small>Treinamento online gratuito</small></a><nav class="menu" aria-label="Escolher bancada"><a href="bancadas.html" aria-current="page">Início</a><a href="treinamento.html">Robô</a><a href="clp.html">CLP</a><a href="motor.html">Motor</a></nav><div class="user"><span id="usr"></span><button class="btn sm" type="button" data-share aria-label="Compartilhar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span class="lbl">Compartilhar</span></button><button class="btn sm" id="sair" type="button">Sair</button></div></div>
+<div class="topo"><a class="marca" href="bancadas.html"><b>Nexo <i>Lab</i></b><small>Treinamento industrial online</small></a><nav class="menu" aria-label="Escolher bancada"><a href="bancadas.html" aria-current="page">Início</a><a href="treinamento.html">Robô</a><a href="clp.html">CLP</a><a href="motor.html">Motor</a></nav><div class="user"><span id="usr"></span><button class="btn sm" type="button" data-share aria-label="Compartilhar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span class="lbl">Compartilhar</span></button><button class="btn sm" id="sair" type="button">Sair</button></div></div>
 <main class="hub">
   <h1 id="saud">Escolha uma bancada</h1>
   <p class="lead">Três bancadas simuladas, <b>100% gratuitas</b>. Conclua os desafios de cada uma para receber o certificado.</p>
@@ -26,7 +26,7 @@
   <div class="prof"><div><b>É professor ou tem uma empresa?</b><span>Veja o roteiro de aula de 30 minutos e fale comigo no WhatsApp.</span></div><span class="pb"><a class="btn sm" href="professores.html">Para professores</a><a class="btn btn-primary sm" href="#" data-contato="como usar na minha escola ou empresa">WhatsApp</a></span></div>
   <p class="nota" style="margin-top:18px">Simulador educacional. Nada aqui controla equipamentos reais nem usa tensão real.</p>
 </main>
-<footer class="rodape"><a href="professores.html">Para professores e empresas</a> · <a href="privacidade.html">Privacidade</a> · <a href="#" data-contato="">WhatsApp</a><br>Ambiente de treinamento desenvolvido por <b>Rudson Boaris</b> · © 2026 · Todos os direitos reservados.</footer>
+<footer class="rodape"><a href="professores.html">Para professores e empresas</a> · <a href="privacidade.html">Privacidade</a> · <a href="#" data-contato="">WhatsApp</a><br><b>NEXO LAB</b> · Ambiente de treinamento desenvolvido por <b>Rudson Boaris</b> · © 2026 · Todos os direitos reservados.</footer>
 <script>
 (function(){var S=JSON.parse(sessionStorage.getItem('treino')||'null')||{nome:''},ok={};try{ok=JSON.parse(sessionStorage.getItem('treino_ok')||'{}')}catch(e){}
 document.getElementById('saud').textContent=(S.nome?S.nome+', e':'E')+'scolha uma bancada';

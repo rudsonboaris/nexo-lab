@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Laboratório de Treinamento Online | Robótica Industrial</title>
+<title>NEXO LAB | Treinamento industrial online gratuito</title>
 <meta name="description" content="Ambiente online de treinamento em robótica industrial: opere um robô articulado de 6 eixos por um Teach Pendant virtual.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f14'/%3E%3Cpath d='M8 25V15l10-6 6 4' stroke='%23ff6a00' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='13' r='3' fill='%232ee6a6'/%3E%3C/svg%3E">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Laboratório de treinamento online">
-<meta property="og:title" content="Laboratório de treinamento online gratuito">
+<meta property="og:site_name" content="NEXO LAB">
+<meta property="og:title" content="NEXO LAB: treinamento industrial online gratuito">
 <meta property="og:description" content="Robô industrial, CLP e motor trifásico em simuladores 3D, direto no navegador. Grátis, com certificado.">
 <meta property="og:url" content="https://rudsonboaris.github.io/laboratorio-treinamento/">
 <meta property="og:image" content="https://rudsonboaris.github.io/laboratorio-treinamento/media/og-laboratorio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Robô industrial em 3D com o título Laboratório de treinamento online">
+<meta property="og:image:alt" content="Robô industrial em 3D com a marca NEXO LAB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Laboratório de treinamento online gratuito">
+<meta name="twitter:title" content="NEXO LAB: treinamento industrial online gratuito">
 <meta name="twitter:description" content="Robô industrial, CLP e motor trifásico em simuladores 3D, direto no navegador.">
 <meta name="twitter:image" content="https://rudsonboaris.github.io/laboratorio-treinamento/media/og-laboratorio.jpg">
 <link rel="canonical" href="https://rudsonboaris.github.io/laboratorio-treinamento/">
@@ -30,6 +30,7 @@
 <body>
 <main class="entrada">
   <section>
+    <div class="marca marca-e"><b>Nexo <i>Lab</i></b><small>Treinamento industrial online</small></div>
     <p class="selo">Laboratório de treinamento online gratuito</p>
     <h1>Laboratório de <em>treinamento</em> industrial</h1>
     <p class="nota">Robô industrial, CLP e motor trifásico. Ao concluir os desafios de cada bancada, você recebe um certificado de conclusão.</p>
@@ -52,7 +53,7 @@
     <span class="cap">Demonstração: o robô pega e leva a peça, sozinho</span>
   </div>
 </main>
-<footer class="rodape"><a href="professores.html">Para professores e empresas</a> · <a href="privacidade.html">Privacidade</a> · <a href="#" data-contato="">WhatsApp</a><br>Ambiente de treinamento desenvolvido por <b>Rudson Boaris</b> · © 2026 · Todos os direitos reservados.</footer>
+<footer class="rodape"><a href="professores.html">Para professores e empresas</a> · <a href="privacidade.html">Privacidade</a> · <a href="#" data-contato="">WhatsApp</a><br><b>NEXO LAB</b> · Ambiente de treinamento desenvolvido por <b>Rudson Boaris</b> · © 2026 · Todos os direitos reservados.</footer>
 <script src="js/instrucoes.js"></script>
 <script>
 (function () {
@@ -78,7 +79,7 @@
   function agoraSP() { var m = new Date().toLocaleString('sv-SE', { timeZone: 'America/Sao_Paulo' }).match(/(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2}:\d{2})/); return m ? m[3] + '/' + m[2] + '/' + m[1] + ' ' + m[4] : ''; }
   function pronto(ph) { inp.disabled = false; env.disabled = false; inp.placeholder = ph; inp.value = ''; inp.focus(); }
   var passo = 0, nome = '', sobrenome = '';
-  ia('Olá! Seja bem-vindo ao <b>laboratório de treinamento online</b>.')
+  ia('Olá! Seja bem-vindo ao <b>NEXO LAB</b>, o laboratório de treinamento industrial online.')
     .then(function () { return ia('Como posso chamar você? Pode digitar nome e sobrenome.'); })
     .then(function () { pronto('Nome e sobrenome'); });
   function concluir() {
